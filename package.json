@@ -1,0 +1,19 @@
+{
+  "name": "queue-umbrella",
+  "version": "0.2.0",
+  "description": "Rehearse a pause in a background processing queue and compare ways to spend catch-up capacity.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "queue-umbrella": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

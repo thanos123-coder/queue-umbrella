@@ -1,0 +1,33 @@
+{
+  "name": "Queue Umbrella",
+  "slug": "queue-umbrella",
+  "job": "Rehearse a pause in a background processing queue and compare ways to spend catch-up capacity.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A paused worker receives 12 jobs due by tick 4. Restoring three slots for two ticks still leaves six overdue. The team must choose when to add workers.",
+  "tables": {
+    "batches": "id is unique, arrival and deadline are integer ticks, units is the number of jobs.",
+    "capacity": "tick is unique, normal and surge are alternative worker capacities for this tick."
+  },
+  "method": "At each supplied tick admit pending work and serve earliest deadlines first with stable ties. Work arriving at the deadline can still run. Expire unserved units after the last eligible slot. Compare the same batches under both calendars.",
+  "handoff": "Compare per-batch completions, misses and capacity use. Shift the temporary capacity to an earlier tick and check which deadlines benefit.",
+  "limits": "Each unit uses a single slot. Missing ticks provide no capacity. The simulation assumes all arrivals are known.",
+  "checks": "A job at its deadline can complete. Zero available capacity misses everything. Completed plus missed equals supplied work.",
+  "pilot": "Replay one actual pause and compare missed units predicted by each calendar with a manual reconstruction.",
+  "review": {
+    "change": "Created a combined normal and surge calendar that merges all extra slots at each tick and checks the cap after aggregation. A deadline priority queue lets sparse calendars replay without visiting every batch at every tick.",
+    "guide": "Check withinCalendarLimits in replayCheck for the 20,000-tick cap and both capacity ranges. If it passes, copy tick, normal and surge from revisedCalendar into capacity and replay to check the revised schedule.",
+    "test": "Two batches without a tick share a single 13-unit slot. Replaying the combined calendar meets both deadlines. A combined 10,000,005 units raises the range warning.",
+    "limit": "The calendar repairs missed units using the current allocation order. It does not minimize the number of added ticks or staff cost. The overall workspace file size limit still applies."
+  },
+  "upgrade": {
+    "table": "capacityPlan",
+    "title": "Size the missing queue capacity",
+    "guide": "Use revised for the chosen mode and check newSlots for batches with no eligible tick. Add those separate units at their suggested tick, combining coincident requests, then replay the amended schedule.",
+    "example": "Normal capacity needs 8 additional units at tick 4 to finish the sample. Surge needs no change.",
+    "change": "Added an itemized capacity repair for each mode and isolated batches that need a new calendar tick.",
+    "limit": "This assumes interchangeable service units and no setup overhead. Revised values above ten million require a smaller modeling unit or a split case."
+  },
+  "tip": "Compare idle ticks with the batch window. Capacity at the deadline can still help, while capacity one tick later cannot."
+}

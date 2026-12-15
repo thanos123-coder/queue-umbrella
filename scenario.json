@@ -1,0 +1,45 @@
+{
+  "title": "Workers arrive after both deadlines",
+  "note": "Move tick 3 capacity to tick 5. Only tick 4 can still serve jobs, so normal capacity misses 11 and surge misses 7, including both notifications in each case.",
+  "input": {
+    "batches": [
+      {
+        "id": "sync",
+        "arrival": 0,
+        "deadline": 4,
+        "units": 12
+      },
+      {
+        "id": "notify",
+        "arrival": 3,
+        "deadline": 3,
+        "units": 2
+      }
+    ],
+    "capacity": [
+      {
+        "tick": 5,
+        "normal": 3,
+        "surge": 7
+      },
+      {
+        "tick": 4,
+        "normal": 3,
+        "surge": 7
+      }
+    ]
+  },
+  "table": "summary",
+  "expected": [
+    {
+      "mode": "normal",
+      "completed": 3,
+      "missed": 11
+    },
+    {
+      "mode": "surge",
+      "completed": 7,
+      "missed": 7
+    }
+  ]
+}

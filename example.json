@@ -1,0 +1,28 @@
+{
+  "batches": [
+    {
+      "id": "sync",
+      "arrival": 0,
+      "deadline": 4,
+      "units": 12
+    },
+    {
+      "id": "notify",
+      "arrival": 3,
+      "deadline": 3,
+      "units": 2
+    }
+  ],
+  "capacity": [
+    {
+      "tick": 3,
+      "normal": 3,
+      "surge": 7
+    },
+    {
+      "tick": 4,
+      "normal": 3,
+      "surge": 7
+    }
+  ]
+}
